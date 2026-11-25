@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>台北順起來 倒數計時 · Taipei Coming Soon , Countdown unlock · 洋流慧聚 杰伴童行</title>
+  
+  <!-- Open Graph / 社群分享預設 Meta (LINE, FB, Threads, WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="台北順起來 倒數計時">
+  <meta property="og:title" content="台北順起來 倒數計時 · Taipei Coming Soon , Countdown unlock">
+  <meta property="og:description" content="洋流慧聚 杰伴童行 · 倒數至 2026/11/28 16:00，匯聚洋流力量，一起迎接美好未來！視覺參考 puma.taipei">
+  <meta property="og:image" content="./og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="台北順起來 倒數計時 · Taipei Coming Soon , Countdown unlock · 洋流慧聚 杰伴童行">
+
+  <!-- Twitter / X 卡片 Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="台北順起來 倒數計時 · Taipei Coming Soon , Countdown unlock">
+  <meta name="twitter:description" content="洋流慧聚 杰伴童行 · 倒數至 2026/11/28 16:00，匯聚洋流力量，一起迎接美好未來！視覺參考 puma.taipei">
+  <meta name="twitter:image" content="./og-cover.png">
+  <meta name="theme-color" content="#FF5E00">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="https://puma.taipei/favicon.ico">
+  <link rel="shortcut icon" href="https://puma.taipei/favicon.ico">
+  <link rel="apple-touch-icon" href="https://puma.taipei/favicon.ico">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 現代高對比度無襯線與等寬字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700;800;900&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti 彩帶慶祝動畫 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF5E00',       // 沈伯洋官方洋流活力橘
+              'orange-light': '#FF7A29',
+              'orange-dark': '#E04800',
+              navy: '#0B192C',         // 官方深海沉穩藍
+              'navy-dark': '#060E18',  // 洋流深邃底色
+              cyan: '#00F0FF',         // 洋流浪潮青
+              teal: '#00D2B8',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', '"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'flow-slow': 'flowGradient 12s ease infinite',
+            'pulse-subtle': 'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'wave-float': 'waveFloat 7s ease-in-out infinite',
+            'shine': 'shine 2.5s infinite',
+          },
+          keyframes: {
+            flowGradient: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '0.88', transform: 'scale(0.985)' },
+            },
+            waveFloat: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(0.5deg)' },
+            },
+            shine: {
+              '0%': { left: '-100%' },
+              '100%': { left: '200%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 沈伯洋官方洋流配色 Light Mode 專屬明亮清爽背景 */
+    .ocean-wave-bg {
+      background: radial-gradient(circle at 10% 8%, rgba(255, 94, 0, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 90% 90%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                  radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F8FAFC 100%);
+      background-attachment: fixed;
+    }
+
+    /* 現代 Civic Tech 玻璃擬態質感卡片 (Light Mode 晶瑩白) */
+    .civic-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 20px 45px rgba(11, 25, 44, 0.07), 0 4px 12px rgba(255, 94, 0, 0.05);
+    }
+
+    /* 橘色活力微光 */
+    .glow-orange {
+      box-shadow: 0 15px 40px rgba(255, 94, 0, 0.12), 0 4px 15px rgba(11, 25, 44, 0.05);
+    }
+    .text-glow-orange {
+      text-shadow: 0 0 20px rgba(255, 94, 0, 0.2);
+    }
+
+    /* 隱藏滾動條 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ======================== 3D 翻頁倒數時鐘 (Light Mode 晶瑩質感) ======================== */
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 72px;
+      border-radius: 12px;
+      perspective: 900px;
+      background: #FFFFFF;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      box-shadow: 0 10px 24px rgba(11, 25, 44, 0.07), 0 2px 6px rgba(11, 25, 44, 0.04);
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .flip-card {
+        height: 118px;
+        border-radius: 20px;
+      }
+    }
+    @media (min-width: 768px) {
+      .flip-card {
+        height: 138px;
+      }
+    }
+
+    .flip-card-orange {
+      background: #FFF7ED;
+      border: 1px solid rgba(255, 94, 0, 0.45);
+      box-shadow: 0 10px 26px rgba(255, 94, 0, 0.14), 0 2px 6px rgba(255, 94, 0, 0.06);
+    }
+
+    .flip-half {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-top,
+    .flip-flap-top {
+      top: 0;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      transform-origin: 50% 100%;
+    }
+    .flip-bottom,
+    .flip-flap-bottom {
+      bottom: 0;
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%);
+      transform-origin: 50% 0%;
+    }
+    @media (min-width: 640px) {
+      .flip-top, .flip-flap-top {
+        border-top-left-radius: 19px;
+        border-top-right-radius: 19px;
+      }
+      .flip-bottom, .flip-flap-bottom {
+        border-bottom-left-radius: 19px;
+        border-bottom-right-radius: 19px;
+      }
+    }
+
+    .flip-card-orange .flip-top,
+    .flip-card-orange .flip-flap-top {
+      background: linear-gradient(180deg, #FFFBF7 0%, #FFF2E6 100%);
+    }
+    .flip-card-orange .flip-bottom,
+    .flip-card-orange .flip-flap-bottom {
+      background: linear-gradient(180deg, #FFEDD5 0%, #FFF7ED 100%);
+    }
+
+    .flip-val {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'zero' 0;
+      line-height: 1;
+    }
+    .flip-top .flip-val,
+    .flip-flap-top .flip-val {
+      top: 0;
+    }
+    .flip-bottom .flip-val,
+    .flip-flap-bottom .flip-val {
+      top: -100%;
+    }
+
+    .flip-flap-top {
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .flip-flap-bottom {
+      z-index: 4;
+      opacity: 0;
+      transform: rotateX(90deg);
+      pointer-events: none;
+    }
+
+    .flip-card.is-flipping .flip-flap-top {
+      opacity: 1;
+      animation: flipTopDown 0.24s ease-in forwards;
+    }
+    .flip-card.is-flipping .flip-flap-bottom {
+      opacity: 1;
+      animation: flipBottomDown 0.24s ease-out 0.24s forwards;
+    }
+
+    @keyframes flipTopDown {
+      0% { transform: rotateX(0deg); filter: brightness(1); }
+      100% { transform: rotateX(-90deg); filter: brightness(0.9); }
+    }
+    @keyframes flipBottomDown {
+      0% { transform: rotateX(90deg); filter: brightness(0.9); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+
+    /* 中央翻頁摺痕與左右轉軸點 */
+    .flip-hinge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .flip-card-orange .flip-hinge {
+      background: rgba(255, 94, 0, 0.25);
+    }
+    .flip-hinge::before,
+    .flip-hinge::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      width: 5px;
+      height: 8px;
+      border-radius: 2px;
+      background: #CBD5E1;
+    }
+    .flip-hinge::before { left: 4px; }
+    .flip-hinge::after { right: 4px; }
+    .flip-card-orange .flip-hinge::before,
+    .flip-card-orange .flip-hinge::after {
+      background: rgba(255, 94, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-slate-800 ocean-wave-bg flex flex-col justify-between selection:bg-brand-orange selection:text-white relative overflow-x-hidden" id="appBody">
+
+  <!-- 背景流體幾何線條裝飾 (洋流意象) -->
+  <div class="fixed inset-0 pointer-events-none z-0 opacity-25">
+    <svg class="absolute -top-32 -right-32 w-[650px] h-[650px] text-brand-orange/20 blur-2xl" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M43.7,-74.6C56.2,-68.2,65.8,-56.3,73.1,-43.3C80.4,-30.3,85.5,-16.1,84.7,-2.3C83.9,11.5,77.3,25,69.5,37.3C61.7,49.6,52.8,60.8,41.2,67.8C29.6,74.9,15.3,77.8,0.7,76.6C-13.8,75.4,-27.6,70.1,-40.3,62.8C-53,55.5,-64.5,46.1,-72.1,34.1C-79.6,22.1,-83.1,7.4,-81.4,-6.6C-79.6,-20.6,-72.5,-34,-62.7,-44.6C-52.9,-55.2,-40.4,-63,-27.4,-69.1C-14.4,-75.2,-0.9,-79.6,12.7,-78.9C26.3,-78.3,31.2,-81,43.7,-74.6Z" transform="translate(100 100)" />
+    </svg>
+    <svg class="absolute -bottom-40 -left-40 w-[600px] h-[600px] text-brand-cyan/20 blur-2xl" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M41.7,-68.5C54.1,-63.1,64.2,-51.7,71.2,-38.7C78.2,-25.7,82,-11.1,80.8,3C79.6,17.1,73.4,30.7,64.7,42.5C55.9,54.3,44.7,64.3,31.8,70.1C18.9,75.9,4.4,77.5,-9.7,75.2C-23.8,72.9,-37.5,66.7,-48.9,57.7C-60.3,48.7,-69.4,36.9,-75.1,23.3C-80.8,9.7,-83.1,-5.7,-79.6,-19.7C-76.1,-33.7,-66.8,-46.3,-54.7,-52.1C-42.6,-57.9,-27.7,-56.9,-14.4,-60.8C-1.1,-64.7,10.6,-73.5,23.3,-74.9C36,-76.3,29.3,-73.9,41.7,-68.5Z" transform="translate(100 100)" />
+    </svg>
+  </div>
+
+  <!-- 頂部導航列 (Civic Tech 風格，純單一洋流官方 Light Mode 配色) -->
+  <header class="w-full px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between z-20 max-w-7xl mx-auto">
+    
+    <!-- Logo 區塊：台北順起來 FUTURE SOON 標誌意象 -->
+    <div class="flex items-center space-x-3.5 select-none">
+      <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-md shadow-brand-orange/15">
+        <img src="https://puma.taipei/favicon.ico" alt="puma.taipei logo" class="w-full h-full object-contain rounded-xl" onerror="this.parentElement.innerHTML='<div class=\'w-full h-full rounded-xl bg-gradient-to-tr from-[#FF5E00] to-amber-400 flex items-center justify-center\'><svg class=\'w-6 h-6 text-white\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M2 14c3.5-3.5 7.5-3.5 11 0s6.5 3.5 9 0\'/><path d=\'M2 9c3.5-3.5 7.5-3.5 11 0s6.5 3.5 9 0\'/></svg></div>'">
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs font-black tracking-widest text-brand-orange uppercase font-display bg-brand-orange/10 px-2 py-0.5 rounded-md border border-brand-orange/30">
+            FUTURE SOON
+          </span>
+          <span class="text-[11px] text-slate-500 font-bold hidden sm:inline">台北順起來</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight text-slate-900 flex items-center space-x-1">
+          <span>台北順起來 倒數計時</span>
+          <span class="text-brand-orange text-lg">.</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- 頂部操作群 -->
+    <div class="flex items-center space-x-2 sm:space-x-3">
+      
+      <!-- 官方版權與來源引用快速查看 -->
+      <a href="https://puma.taipei/" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs text-slate-700 hover:text-slate-900 shadow-sm transition">
+        <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        <span>官網 puma.taipei</span>
+      </a>
+
+      <!-- 全螢幕切換 -->
+      <button onclick="toggleFullscreen()" class="p-2 sm:p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 shadow-sm transition" title="全螢幕專注開票模式">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4" /></svg>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- 主畫面容器 -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-4 sm:py-8 z-10 w-full max-w-5xl mx-auto text-center">
+
+    <!-- 倒數主要看板 (支援社群圖卡導出 - Light Mode 明亮晶瑩卡片) -->
+    <div id="exportableCard" class="w-full rounded-3xl p-5 sm:p-8 md:p-9 relative overflow-hidden civic-card glow-orange transition-all duration-300">
+      
+      <!-- 頂部標語與品牌 Pill Badge (緊湊頂部 Padding) -->
+      <div class="relative z-10 mb-4 sm:mb-6">
+        
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange font-black text-xs sm:text-sm tracking-wider uppercase mb-3 animate-pulse-subtle font-display">
+          <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          <span id="eventEnBadge">Taipei Coming Soon , Countdown unlock</span>
+        </div>
+
+        <h2 id="eventTitle" class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight text-slate-900 font-display text-glow-orange">
+          台北順起來 倒數計時
+        </h2>
+
+        <p id="eventDescription" class="mt-3 text-xl sm:text-3xl text-brand-orange font-black tracking-wide leading-relaxed font-sans">
+          洋流慧聚 杰伴童行
+        </p>
+
+        <!-- 時間與地點資訊標籤 (Light Mode 雅緻高對比) -->
+        <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-mono text-slate-700 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="flex items-center space-x-1.5 text-sky-700 font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="targetDateDisplay">目標時間：2026-11-28 16:00:00</span>
+          </span>
+          <span class="text-slate-300">|</span>
+          <span class="text-amber-600 font-bold flex items-center space-x-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>投票截止 · 迎向新局</span>
+          </span>
+        </div>
+
+      </div>
+
+      <!-- 倒數時間進度條 (Progress Bar：自 2026/09/02 登記參選起算至 2026/11/28 16:00) -->
+      <div class="max-w-2xl mx-auto mb-7 sm:mb-9 px-2 relative z-10">
+        <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-1.5 font-bold">
+          <span class="flex items-center space-x-1">
+            <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+            <span>倒數進度：<span id="progressPercent" class="text-brand-orange font-black">0%</span></span>
+          </span>
+          <span id="remainingTotalHours" class="text-slate-500">計算中...</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden p-0.5 border border-slate-200">
+          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-brand-cyan via-amber-400 to-brand-orange transition-all duration-500 w-0 relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/30 animate-shine w-1/2"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-1.5 font-medium">
+          <span>起點：2026/09/02 登記參選</span>
+          <span>終點：2026/11/28 16:00</span>
+        </div>
+      </div>
+
+      <!-- 核心數字倒數網格 (全尺寸維持 1 Row 4 Cols 翻頁時鐘 UI) -->
+      <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-5 md:gap-6 max-w-4xl mx-auto relative z-10 font-display">
+        
+        <!-- 天數 -->
+        <div class="flex flex-col items-center group min-w-0">
+          <div id="flipDays" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="flex items-center space-x-1 mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest font-sans whitespace-nowrap">
+            <span>天</span> <span class="text-[9px] sm:text-[10px] opacity-70">DAYS</span>
+          </div>
+        </div>
+
+        <!-- 小時 -->
+        <div class="flex flex-col items-center group min-w-0">
+          <div id="flipHours" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="flex items-center space-x-1 mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest font-sans whitespace-nowrap">
+            <span>時</span> <span class="text-[9px] sm:text-[10px] opacity-70">HOURS</span>
+          </div>
+        </div>
+
+        <!-- 分鐘 -->
+        <div class="flex flex-col items-center group min-w-0">
+          <div id="flipMins" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="flex items-center space-x-1 mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 uppercase tracking-wider sm:tracking-widest font-sans whitespace-nowrap">
+            <span>分</span> <span class="text-[9px] sm:text-[10px] opacity-70">MINS</span>
+          </div>
+        </div>
+
+        <!-- 秒數 (洋流活力橘高光標示) -->
+        <div class="flex flex-col items-center group min-w-0">
+          <div id="flipSecs" class="flip-card flip-card-orange">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-brand-orange">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-brand-orange">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-brand-orange">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-brand-orange">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="flex items-center space-x-1 mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-brand-orange uppercase tracking-wider sm:tracking-widest font-sans whitespace-nowrap">
+            <span>秒</span> <span class="text-[9px] sm:text-[10px] opacity-80">SECS</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 公民行動提醒區塊 (去投票，才會贏；去投票，就會贏；去投票，一定贏 - Light Mode 明朗有感) -->
+      <div class="mt-6 sm:mt-7 max-w-2xl mx-auto rounded-2xl bg-gradient-to-r from-orange-50/90 via-white to-cyan-50/70 border border-brand-orange/30 p-4 sm:p-5 relative overflow-hidden shadow-md shadow-brand-orange/5">
+        <div class="flex items-center justify-center space-x-2 text-brand-orange font-black text-xs sm:text-sm tracking-wider uppercase mb-1.5 font-display">
+          <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>公民行動提醒 · 守護台北未來</span>
+        </div>
+        <div class="text-base sm:text-2xl font-black text-slate-800 tracking-wide leading-relaxed font-sans flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-1">
+          <span class="text-slate-800">去投票，才會贏；</span>
+          <span class="text-slate-800">去投票，就會贏；</span>
+          <span class="text-brand-orange font-display text-lg sm:text-2xl text-glow-orange font-black underline decoration-brand-orange/50 decoration-2 underline-offset-4">去投票，一定贏！</span>
+        </div>
+      </div>
+
+      <!-- 倒數結束慶祝區塊 (純 Icon，無 Emoji) -->
+      <div id="finishedBanner" class="hidden relative z-10 mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-orange-100 via-amber-100 to-cyan-100 border-2 border-brand-orange animate-bounce">
+        <div class="flex items-center justify-center space-x-2 text-brand-orange mb-2">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <h3 class="text-3xl sm:text-5xl font-black font-display text-slate-900">2026/11/28 16:00 已到達！</h3>
+        </div>
+        <p id="finishedCustomMsg" class="text-lg sm:text-2xl text-slate-800 font-bold">解封時間正式到來！迎接全新台北！</p>
+      </div>
+
+    </div>
+
+    <!-- 主要功能行動按鈕 (社群分享、加到行事曆 - Light Mode 現代無襯線) -->
+    <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 w-full max-w-2xl z-10">
+      
+      <!-- 社群分享彈窗觸發 -->
+      <button onclick="openShareModal()" class="flex-1 min-w-[150px] px-6 py-4 rounded-2xl bg-brand-orange hover:bg-brand-orange-light text-white font-black text-sm sm:text-base shadow-xl shadow-brand-orange/30 flex items-center justify-center space-x-2 transition-all transform active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
+        <span>分享到各大社群</span>
+      </button>
+
+      <!-- 加到行事曆 (Google / Apple) -->
+      <button onclick="addToCalendar()" class="px-5 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm shadow-sm transition-all transform active:scale-95 flex items-center justify-center space-x-1.5" title="加入手機行事曆提醒">
+        <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        <span>加到行事曆</span>
+      </button>
+
+      <!-- 快速複製連結 -->
+      <button onclick="copyCurrentLink()" class="px-4 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 shadow-sm transition-all transform active:scale-95 flex items-center justify-center" title="快速複製專屬連結">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- 底部版權與引用來源聲明 (標註參考來源與引用 - Light Mode) -->
+  <footer class="w-full py-6 text-center text-xs text-slate-500 z-10 px-4 max-w-4xl mx-auto border-t border-slate-200 mt-6">
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-3 font-bold text-slate-700">
+      <span class="flex items-center space-x-1.5">
+        <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4c2.5 0 3-2 5-2s2.5 2 5 2a4 4 0 004-4M3 9a4 4 0 004 4c2.5 0 3-2 5-2s2.5 2 5 2a4 4 0 004-4" /></svg>
+        <span>匯聚洋流力量</span>
+      </span>
+      <span>•</span>
+      <span class="flex items-center space-x-1.5">
+        <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+        <span>2026/11/28 16:00 台北順起來</span>
+      </span>
+      <span>•</span>
+      <span class="text-brand-orange font-display tracking-wider">FUTURE SOON</span>
+    </div>
+
+    <!-- 明確標註版權歸屬與來源引用 -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 text-[11px] text-slate-600 leading-relaxed max-w-2xl mx-auto text-left sm:text-center space-y-1.5 shadow-sm">
+      <p class="font-bold text-slate-800 flex items-center justify-start sm:justify-center space-x-1.5">
+        <svg class="w-3.5 h-3.5 text-brand-orange inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <span>視覺設計風格與標語版權歸屬及引用聲明</span>
+      </p>
+      <p>
+        本站 UI 視覺配色、標準字體佈局與核心標語（「台北順起來」、「FUTURE SOON」、「洋流」）均參考並引用自 
+        <a href="https://puma.taipei/" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-bold">沈伯洋官方競選網站 puma.taipei</a>。
+      </p>
+      <p class="text-slate-400">
+        相關競選品牌標誌、原創標語與視覺設計之著作權及商標權均屬原競選團隊與創作者所有。本站為民間自發社群倒數計時工具，僅供議題關注與公民參與倒數之非營利目的使用。
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================== 彈出對話框 1: 社群分享選單 (Light Mode 晶瑩白) ======================== -->
+  <div id="shareModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="civic-card bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative text-left transform scale-95 transition-transform duration-300" id="shareModalContent">
+      
+      <!-- 關閉按鈕 -->
+      <button onclick="closeShareModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="flex items-center space-x-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
+        </div>
+        <div>
+          <h3 class="text-xl font-black text-slate-900 font-display">分享解封倒數</h3>
+          <p class="text-xs text-slate-500 font-medium">讓朋友一鍵查看 2026/11/28 16:00 即時倒數！</p>
+        </div>
+      </div>
+
+      <!-- 本機檔案模式提醒 (避免本機分享 file:/// 導致朋友點不開或無縮圖) -->
+      <div id="fileProtocolNotice" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs text-left leading-relaxed">
+        <div class="font-bold flex items-center space-x-1.5 text-amber-700 mb-1">
+          <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span>提示：目前為電腦本機瀏覽 (file://)</span>
+        </div>
+        請開啟已部署到 <strong>Netlify 的正式公開網址</strong> (例如 <code class="text-slate-800 bg-slate-200 px-1 py-0.5 rounded">https://...netlify.app</code>) 再按分享，外部朋友才能進入瀏覽，Threads / LINE / FB 也才能自動讀取抓取縮圖卡片！
+      </div>
+
+      <!-- 手機原生分享 (Web Share API) -->
+      <button id="nativeShareBtn" onclick="triggerNativeShare()" class="w-full mb-4 py-3 px-4 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 text-white font-black text-sm flex items-center justify-center space-x-2 shadow-lg shadow-brand-orange/30 hover:opacity-95 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+        <span>喚起手機原生分享 (LINE/IG/訊息)</span>
+      </button>
+
+      <!-- 社群平台快捷按鈕矩陣 (向量 Icon - Light Mode) -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <!-- LINE -->
+        <a id="shareLineBtn" target="_blank" class="flex items-center space-x-2.5 p-3 rounded-xl bg-[#06C755]/10 hover:bg-[#06C755]/20 border border-[#06C755]/30 text-slate-800 font-bold text-xs transition cursor-pointer">
+          <span class="w-6 h-6 rounded-full bg-[#06C755] text-white flex items-center justify-center font-black text-[10px]">LINE</span>
+          <span>分享至 LINE</span>
+        </a>
+        <!-- Facebook -->
+        <a id="shareFbBtn" target="_blank" class="flex items-center space-x-2.5 p-3 rounded-xl bg-[#1877F2]/10 hover:bg-[#1877F2]/20 border border-[#1877F2]/30 text-slate-800 font-bold text-xs transition cursor-pointer">
+          <span class="w-6 h-6 rounded-full bg-[#1877F2] text-white flex items-center justify-center font-black text-xs">f</span>
+          <span>分享至 Facebook</span>
+        </a>
+        <!-- Threads -->
+        <a id="shareThreadsBtn" target="_blank" class="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer">
+          <span class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center font-black text-xs">@</span>
+          <span>分享至 Threads</span>
+        </a>
+        <!-- X (Twitter) -->
+        <a id="shareXBtn" target="_blank" class="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-xs transition cursor-pointer">
+          <span class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center font-black text-xs">𝕏</span>
+          <span>分享至 X (Twitter)</span>
+        </a>
+        <!-- WhatsApp -->
+        <a id="shareWhatsAppBtn" target="_blank" class="flex items-center space-x-2.5 p-3 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/30 text-slate-800 font-bold text-xs transition cursor-pointer col-span-2">
+          <span class="w-6 h-6 rounded-full bg-[#25D366] flex items-center justify-center text-white">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.34 5L2 22l5.23-1.31C8.63 21.49 10.27 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.57 0-3.04-.45-4.29-1.23l-.31-.19-3.11.78.83-2.99-.2-.33C4.12 14.8 3.67 13.44 3.67 12c0-4.59 3.74-8.33 8.33-8.33 4.59 0 8.33 3.74 8.33 8.33 0 4.59-3.74 8.33-8.33 8.33z"/></svg>
+          </span>
+          <span>透過 WhatsApp 發送給朋友</span>
+        </a>
+      </div>
+
+      <!-- 專屬連結複製區 -->
+      <div class="mb-5">
+        <label class="block text-xs font-bold text-slate-700 mb-1.5">專屬倒數網址</label>
+        <div class="flex items-center space-x-2">
+          <input type="text" id="shareUrlInput" readonly class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-800 select-all outline-none">
+          <button onclick="copyCurrentLink()" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orange-light text-white text-xs font-black transition">
+            複製
+          </button>
+        </div>
+      </div>
+
+      <!-- 快速掃碼 QR Code -->
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+        <div>
+          <h4 class="text-xs font-bold text-slate-900">手機相機掃碼同步</h4>
+          <p class="text-[11px] text-slate-500">現場投影或螢幕直掃開啟</p>
+        </div>
+        <div id="qrcodeBox" class="p-2 bg-slate-50 border border-slate-200 rounded-xl shadow-sm"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast 訊息元件 (純向量 Icon) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-brand-orange/40 text-white text-xs sm:text-sm font-black shadow-2xl backdrop-blur-md pointer-events-none transition-all duration-300 opacity-0 transform translate-y-4 z-50 flex items-center space-x-2.5">
+    <span id="toastIconBox" class="w-4 h-4 flex items-center justify-center text-brand-orange">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+    </span>
+    <span id="toastMsg">已複製到剪貼簿！</span>
+  </div>
+
+  <!-- JavaScript 核心邏輯 -->
+  <script>
+    // 向量 Icon 字典
+    const ICONS = {
+      wave: '<svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4c2.5 0 3-2 5-2s2.5 2 5 2a4 4 0 004-4M3 9a4 4 0 004 4c2.5 0 3-2 5-2s2.5 2 5 2a4 4 0 004-4" /></svg>',
+      check: '<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>',
+      link: '<svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>',
+      calendar: '<svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+      alert: '<svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>',
+      error: '<svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>'
+    };
+
+    // 狀態設定 (預設 2026/11/28 16:00:00，唯一沈伯洋官方配色)
+    let currentConfig = {
+      title: '台北順起來 倒數計時',
+      enBadge: 'Taipei Coming Soon , Countdown unlock',
+      desc: '洋流慧聚 杰伴童行',
+      target: '2026-11-28T16:00:00',
+      finishMsg: '2026/11/28 16:00 到達！台北順起來！',
+      // 沈伯洋正式登記參選台北市長日期：2026 年 9 月 2 日
+      startTime: new Date('2026-09-02T00:00:00').getTime()
+    };
+
+    let timerInterval = null;
+    let hasTriggeredCelebration = false;
+    let qrCodeInstance = null;
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      parseUrlParameters();
+      startCountdown();
+      updateDisplayElements();
+      initQRCode();
+      initMetaTags();
+    });
+
+    function initMetaTags() {
+      let ogUrl = document.querySelector('meta[property="og:url"]');
+      if (!ogUrl) {
+        ogUrl = document.createElement('meta');
+        ogUrl.setAttribute('property', 'og:url');
+        document.head.appendChild(ogUrl);
+      }
+      ogUrl.setAttribute('content', window.location.href);
+    }
+
+    // 解析網址參數
+    function parseUrlParameters() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('t')) currentConfig.title = urlParams.get('t');
+      if (urlParams.has('en')) currentConfig.enBadge = urlParams.get('en');
+      if (urlParams.has('desc')) currentConfig.desc = urlParams.get('desc');
+      if (urlParams.has('d')) currentConfig.target = urlParams.get('d');
+      if (urlParams.has('fin')) currentConfig.finishMsg = urlParams.get('fin');
+
+      if (!urlParams.has('d')) {
+        currentConfig.target = '2026-11-28T16:00:00';
+      }
+    }
+
+    // 建立可分享網址 (乾淨無冗長參數，支援 file:// 與正式網址判斷)
+    function getShareableUrl() {
+      // 取得基礎網址 (去除已有的 search 參數)
+      let baseUrl = window.location.href.split('?')[0];
+
+      // 檢查是否為官方預設值：如果是預設值，直接返回乾淨簡潔的網址，不帶一大串編碼參數！
+      const isDefault = (
+        currentConfig.title === '台北順起來 倒數計時' &&
+        currentConfig.enBadge === 'Taipei Coming Soon , Countdown unlock' &&
+        currentConfig.desc === '洋流慧聚 杰伴童行' &&
+        currentConfig.target === '2026-11-28T16:00:00'
+      );
+
+      if (isDefault) {
+        return baseUrl;
+      }
+
+      // 非預設值時，建構帶參數的網址
+      // file:// 下 URL API 有限制，改用手動拼接
+      const params = new URLSearchParams();
+      params.set('t', currentConfig.title);
+      if (currentConfig.enBadge) params.set('en', currentConfig.enBadge);
+      if (currentConfig.desc) params.set('desc', currentConfig.desc);
+      params.set('d', currentConfig.target);
+      if (currentConfig.finishMsg) params.set('fin', currentConfig.finishMsg);
+      return baseUrl + '?' + params.toString();
+    }
+
+    // 介面資料更新
+    function updateDisplayElements() {
+      document.getElementById('eventTitle').textContent = currentConfig.title;
+      if (document.getElementById('eventEnBadge')) {
+        document.getElementById('eventEnBadge').textContent = currentConfig.enBadge || 'Taipei Coming Soon , Countdown unlock';
+      }
+      document.title = `${currentConfig.title} · ${currentConfig.enBadge} · ${currentConfig.desc}`;
+      
+      const descEl = document.getElementById('eventDescription');
+      if (currentConfig.desc && currentConfig.desc.trim() !== '') {
+        descEl.textContent = currentConfig.desc;
+        descEl.classList.remove('hidden');
+      } else {
+        descEl.classList.add('hidden');
+      }
+
+      const targetDate = new Date(currentConfig.target);
+      const formattedDate = targetDate.toLocaleString('zh-TW', {
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      });
+      document.getElementById('targetDateDisplay').textContent = `目標時間：${formattedDate}`;
+      document.getElementById('finishedCustomMsg').textContent = currentConfig.finishMsg || '2026/11/28 16:00 到達！台北順起來！';
+
+      updateShareLinks();
+    }
+
+    // 翻頁卡片更新器 (僅在數字變更時觸發 3D 翻頁動畫)
+    const flipCardState = {};
+    function updateFlipCard(cardId, nextVal) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const topEl = card.querySelector('.flip-top .flip-val');
+      const bottomEl = card.querySelector('.flip-bottom .flip-val');
+      const flapTopEl = card.querySelector('.flip-flap-top .flip-val');
+      const flapBottomEl = card.querySelector('.flip-flap-bottom .flip-val');
+
+      const prevVal = flipCardState[cardId];
+      if (prevVal === undefined) {
+        // 初次載入直接設定數值，不播翻頁動畫
+        flipCardState[cardId] = nextVal;
+        topEl.textContent = nextVal;
+        bottomEl.textContent = nextVal;
+        flapTopEl.textContent = nextVal;
+        flapBottomEl.textContent = nextVal;
+        return;
+      }
+
+      if (prevVal === nextVal) return;
+
+      flipCardState[cardId] = nextVal;
+      if (card._flipTimeout) clearTimeout(card._flipTimeout);
+
+      card.classList.remove('is-flipping');
+      topEl.textContent = nextVal;
+      flapTopEl.textContent = prevVal;
+      bottomEl.textContent = prevVal;
+      flapBottomEl.textContent = nextVal;
+
+      void card.offsetWidth;
+      card.classList.add('is-flipping');
+
+      card._flipTimeout = setTimeout(() => {
+        bottomEl.textContent = nextVal;
+        card.classList.remove('is-flipping');
+      }, 490);
+    }
+
+    // 核心倒數循環
+    function startCountdown() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      const targetTime = new Date(currentConfig.target).getTime();
+      const startTime = currentConfig.startTime;
+      const totalSpan = targetTime - startTime;
+
+      const updateTick = () => {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        // 計算進度條百分比
+        let percent = 0;
+        if (totalSpan > 0) {
+          const elapsed = now - startTime;
+          percent = Math.min(100, Math.max(0, (elapsed / totalSpan) * 100));
+        }
+        document.getElementById('progressBarFill').style.width = `${percent.toFixed(1)}%`;
+        document.getElementById('progressPercent').textContent = `${percent.toFixed(1)}%`;
+
+        if (diff <= 0) {
+          updateFlipCard('flipDays', '00');
+          updateFlipCard('flipHours', '00');
+          updateFlipCard('flipMins', '00');
+          updateFlipCard('flipSecs', '00');
+          document.getElementById('remainingTotalHours').textContent = '已抵達目標時間';
+
+          document.getElementById('finishedBanner').classList.remove('hidden');
+
+          if (!hasTriggeredCelebration) {
+            hasTriggeredCelebration = true;
+            triggerConfetti();
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        const totalHours = Math.floor(diff / (1000 * 60 * 60));
+
+        updateFlipCard('flipDays', String(days).padStart(2, '0'));
+        updateFlipCard('flipHours', String(hours).padStart(2, '0'));
+        updateFlipCard('flipMins', String(mins).padStart(2, '0'));
+        updateFlipCard('flipSecs', String(secs).padStart(2, '0'));
+        document.getElementById('remainingTotalHours').textContent = `約剩餘 ${totalHours} 小時`;
+      };
+
+      updateTick();
+      timerInterval = setInterval(updateTick, 250);
+    }
+
+    // 彩帶特效
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        const count = 300;
+        const defaults = { origin: { y: 0.65 } };
+        function fire(particleRatio, opts) {
+          confetti({
+            ...defaults,
+            ...opts,
+            colors: ['#FF5E00', '#FFB703', '#00F0FF', '#FFFFFF', '#06D6A0'],
+            particleCount: Math.floor(count * particleRatio)
+          });
+        }
+        fire(0.25, { spread: 30, startVelocity: 60 });
+        fire(0.2, { spread: 70 });
+        fire(0.35, { spread: 120, decay: 0.91, scalar: 0.9 });
+        fire(0.1, { spread: 140, startVelocity: 30, decay: 0.92, scalar: 1.3 });
+        fire(0.1, { spread: 140, startVelocity: 50 });
+      }
+    }
+
+    // 社群分享文案連結生成 (結構化分段排版，保證 Threads / LINE / FB 段落整齊不跑位)
+    function updateShareLinks() {
+      // 結構化文案分段，避免全部文字擠在單一行中導致換行錯亂
+      // Threads 專用精簡版：只放核心訊息 + 乾淨短網址，不嵌入長參數
+      const shareUrl = getShareableUrl();
+      document.getElementById('shareUrlInput').value = shareUrl;
+
+      // 完整文案 (LINE / WhatsApp - 支援多行)
+      const fullLines = [
+        `【${currentConfig.title}】`,
+        `${currentConfig.enBadge} · ${currentConfig.desc}`,
+        '',
+        `去投票，才會贏；去投票，就會贏；去投票，一定贏！`,
+        `倒數目標：2026/11/28 16:00 (投票截止 · 迎向新局)`,
+        `匯聚洋流力量，一起倒數迎接！`,
+        '',
+        shareUrl
+      ];
+      const fullPostContent = fullLines.join('\n');
+
+      // Threads 精簡版：避免超長 URL 在文案中很醜
+      const threadsLines = [
+        `【${currentConfig.title}】`,
+        `${currentConfig.enBadge}`,
+        `${currentConfig.desc}`,
+        '',
+        `去投票，才會贏；去投票，就會贏；去投票，一定贏！`,
+        `目標：2026/11/28 16:00`,
+        '',
+        shareUrl
+      ];
+      const threadsContent = threadsLines.join('\n');
+
+      const encodedFull = encodeURIComponent(fullPostContent);
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedThreads = encodeURIComponent(threadsContent);
+      const tweetSummary = encodeURIComponent(`【${currentConfig.title}】\n去投票，才會贏！去投票，一定贏！\n目標：2026/11/28 16:00\n`);
+
+      document.getElementById('shareLineBtn').href = `https://line.me/R/msg/text/?${encodedFull}`;
+      document.getElementById('shareFbBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      document.getElementById('shareThreadsBtn').href = `https://www.threads.net/intent/post?text=${encodedThreads}`;
+      document.getElementById('shareXBtn').href = `https://twitter.com/intent/tweet?text=${tweetSummary}&url=${encodedUrl}&hashtags=台北順起來,Taipeisoon,CountdownUnlock,洋流慧聚,20261128`;
+      document.getElementById('shareWhatsAppBtn').href = `https://api.whatsapp.com/send?text=${encodedFull}`;
+
+      updateQRCode(shareUrl);
+    }
+
+    // QR Code
+    function initQRCode() {
+      if (typeof QRCode === 'undefined') return;
+      try {
+        const box = document.getElementById('qrcodeBox');
+        if (!box) return;
+        box.innerHTML = '';
+        qrCodeInstance = new QRCode(box, {
+          text: getShareableUrl(),
+          width: 76,
+          height: 76,
+          colorDark: "#0B192C",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } catch (e) {
+        console.warn('QRCode init skipped:', e);
+      }
+    }
+
+    function updateQRCode(url) {
+      if (typeof QRCode === 'undefined') return;
+      try {
+        if (qrCodeInstance) {
+          qrCodeInstance.clear();
+          qrCodeInstance.makeCode(url);
+        } else {
+          initQRCode();
+        }
+      } catch (e) {
+        console.warn('QRCode update skipped:', e);
+      }
+    }
+
+    // 複製連結
+    function copyCurrentLink() {
+      const shareUrl = getShareableUrl();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('link', '專屬倒數連結已複製！可貼給朋友或群組');
+        }).catch(() => fallbackCopy(shareUrl));
+      } else {
+        fallbackCopy(shareUrl);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('link', '已複製專屬連結！');
+      } catch (err) {
+        showToast('error', '複製失敗，請手動複製網址');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // 手機原生分享
+    function triggerNativeShare() {
+      const shareUrl = getShareableUrl();
+      if (navigator.share) {
+        navigator.share({
+          title: currentConfig.title,
+          text: `【${currentConfig.title}】${currentConfig.enBadge} · ${currentConfig.desc}！2026/11/28 16:00 台北順起來！`,
+          url: shareUrl
+        }).then(() => {
+          showToast('check', '分享成功！');
+          closeShareModal();
+        }).catch((err) => {
+          if (err.name !== 'AbortError') copyCurrentLink();
+        });
+      } else {
+        copyCurrentLink();
+      }
+    }
+
+    // 加入行事曆功能 (Google Calendar & iCal)
+    function addToCalendar() {
+      const title = encodeURIComponent(`${currentConfig.title} - 2026/11/28 16:00`);
+      const details = encodeURIComponent(`${currentConfig.desc}\n台北順起來 FUTURE SOON\n視覺引用自 puma.taipei\n網址: ${getShareableUrl()}`);
+      const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261128T080000Z/20261128T120000Z&details=${details}&location=台北市`;
+      window.open(googleUrl, '_blank');
+      showToast('calendar', '已為您開啟 Google 日曆新增行程！');
+    }
+
+    // 全螢幕切換
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('alert', '無法進入全螢幕模式');
+        });
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // Toast 提示 (純向量圖標)
+    let toastTimeout;
+    function showToast(iconKey, message) {
+      const toast = document.getElementById('toast');
+      const iconBox = document.getElementById('toastIconBox');
+      iconBox.innerHTML = ICONS[iconKey] || ICONS.check;
+      document.getElementById('toastMsg').textContent = message;
+
+      clearTimeout(toastTimeout);
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    // 彈窗
+    function openShareModal() {
+      // 偵測是否在本地檔案模式開啟 (file://)
+      const notice = document.getElementById('fileProtocolNotice');
+      if (notice) {
+        if (window.location.protocol === 'file:') {
+          notice.classList.remove('hidden');
+        } else {
+          notice.classList.add('hidden');
+        }
+      }
+
+      updateShareLinks();
+      const modal = document.getElementById('shareModal');
+      const content = document.getElementById('shareModalContent');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }, 10);
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('shareModal');
+      const content = document.getElementById('shareModalContent');
+      modal.classList.add('opacity-0');
+      content.classList.remove('scale-100');
+      content.classList.add('scale-95');
+      setTimeout(() => modal.classList.add('hidden'), 250);
+    }
+  </script>
+</body>
+</html>
