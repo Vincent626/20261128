@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026/11/28 投票日提醒 · 16:00 投票截止倒數</title>
+  <meta name="description" content="今日為 2026/11/28 投票日，投票時間為 08:00 至 16:00，請攜帶國民身分證、印章與投票通知單前往投票所。">
+
+  <!-- Open Graph / 社群分享預設 Meta (中立合規版，無任何候選人及競選資訊) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="2026/11/28 投票日提醒">
+  <meta property="og:title" content="2026/11/28 投票日提醒 · 16:00 投票截止倒數">
+  <meta property="og:description" content="投票時間 08:00 至 16:00，請攜帶國民身分證、印章及投票通知單前往指定投開票所投票。">
+  <meta name="theme-color" content="#0F172A">
+
+  <!-- 中立向量 Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='3'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .neutral-bg {
+      background: radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 90%, rgba(15, 23, 42, 0.06) 0%, transparent 45%),
+                  linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      background-attachment: fixed;
+    }
+
+    .civic-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.07), 0 4px 12px rgba(14, 165, 233, 0.05);
+    }
+
+    /* 3D 翻頁倒數時鐘 (中立清爽白藍配色) */
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 72px;
+      border-radius: 12px;
+      perspective: 900px;
+      background: #FFFFFF;
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .flip-card {
+        height: 118px;
+        border-radius: 20px;
+      }
+    }
+    @media (min-width: 768px) {
+      .flip-card {
+        height: 138px;
+      }
+    }
+
+    .flip-card-accent {
+      background: #F0F9FF;
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.12), 0 2px 6px rgba(2, 132, 199, 0.05);
+    }
+
+    .flip-half {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-top,
+    .flip-flap-top {
+      top: 0;
+      border-top-left-radius: 11px;
+      border-top-right-radius: 11px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      transform-origin: 50% 100%;
+    }
+    .flip-bottom,
+    .flip-flap-bottom {
+      bottom: 0;
+      border-bottom-left-radius: 11px;
+      border-bottom-right-radius: 11px;
+      background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%);
+      transform-origin: 50% 0%;
+    }
+    @media (min-width: 640px) {
+      .flip-top, .flip-flap-top {
+        border-top-left-radius: 19px;
+        border-top-right-radius: 19px;
+      }
+      .flip-bottom, .flip-flap-bottom {
+        border-bottom-left-radius: 19px;
+        border-bottom-right-radius: 19px;
+      }
+    }
+
+    .flip-card-accent .flip-top,
+    .flip-card-accent .flip-flap-top {
+      background: linear-gradient(180deg, #F8FCFF 0%, #E0F2FE 100%);
+    }
+    .flip-card-accent .flip-bottom,
+    .flip-card-accent .flip-flap-bottom {
+      background: linear-gradient(180deg, #BAE6FD 0%, #F0F9FF 100%);
+    }
+
+    .flip-val {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 200%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'zero' 0;
+      line-height: 1;
+    }
+    .flip-top .flip-val,
+    .flip-flap-top .flip-val {
+      top: 0;
+    }
+    .flip-bottom .flip-val,
+    .flip-flap-bottom .flip-val {
+      top: -100%;
+    }
+
+    .flip-flap-top {
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .flip-flap-bottom {
+      z-index: 4;
+      opacity: 0;
+      transform: rotateX(90deg);
+      pointer-events: none;
+    }
+
+    .flip-card.is-flipping .flip-flap-top {
+      opacity: 1;
+      animation: flipTopDown 0.24s ease-in forwards;
+    }
+    .flip-card.is-flipping .flip-flap-bottom {
+      opacity: 1;
+      animation: flipBottomDown 0.24s ease-out 0.24s forwards;
+    }
+
+    @keyframes flipTopDown {
+      0% { transform: rotateX(0deg); filter: brightness(1); }
+      100% { transform: rotateX(-90deg); filter: brightness(0.9); }
+    }
+    @keyframes flipBottomDown {
+      0% { transform: rotateX(90deg); filter: brightness(0.9); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+
+    .flip-hinge {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .flip-hinge::before,
+    .flip-hinge::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      width: 4px;
+      height: 8px;
+      border-radius: 2px;
+      background: #CBD5E1;
+    }
+    .flip-hinge::before { left: 3px; }
+    .flip-hinge::after { right: 3px; }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-slate-800 neutral-bg flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- 頂部簡潔導航 -->
+  <header class="w-full px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between max-w-5xl mx-auto">
+    <div class="flex items-center space-x-3 select-none">
+      <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <span class="text-[11px] font-bold tracking-widest text-sky-700 uppercase block">CIVIC ELECTION DAY NOTICE</span>
+        <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">2026/11/28 投票日資訊</h1>
+      </div>
+    </div>
+
+    <div class="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">
+      投票時間 08:00 – 16:00
+    </div>
+  </header>
+
+  <!-- 主畫面內容 -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-4 sm:py-6 w-full max-w-4xl mx-auto text-center">
+
+    <div class="w-full rounded-3xl p-5 sm:p-8 md:p-10 civic-card">
+
+      <!-- 狀態標示 -->
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-bold text-xs sm:text-sm tracking-wider mb-4">
+        <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="statusBadgeText">距離 16:00 投票截止剩餘時間</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 font-display mb-2">
+        投票截止倒數計時
+      </h2>
+      <p class="text-sm sm:text-lg text-slate-600 font-medium mb-6 sm:mb-8">
+        2026 年地方公職人員選舉 · 請把握時間前往指定投開票所投票
+      </p>
+
+      <!-- 1 Row 4 Cols 翻頁倒數時鐘 -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-5 md:gap-6 max-w-3xl mx-auto mb-7 font-display">
+        <!-- 天 -->
+        <div class="flex flex-col items-center min-w-0">
+          <div id="flipDays" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 whitespace-nowrap">天 DAYS</div>
+        </div>
+
+        <!-- 時 -->
+        <div class="flex flex-col items-center min-w-0">
+          <div id="flipHours" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 whitespace-nowrap">時 HOURS</div>
+        </div>
+
+        <!-- 分 -->
+        <div class="flex flex-col items-center min-w-0">
+          <div id="flipMins" class="flip-card">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-slate-900">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-slate-500 whitespace-nowrap">分 MINS</div>
+        </div>
+
+        <!-- 秒 -->
+        <div class="flex flex-col items-center min-w-0">
+          <div id="flipSecs" class="flip-card flip-card-accent">
+            <div class="flip-half flip-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-sky-700">00</span></div>
+            <div class="flip-half flip-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-sky-700">00</span></div>
+            <div class="flip-half flip-flap-top"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-sky-700">00</span></div>
+            <div class="flip-half flip-flap-bottom"><span class="flip-val text-3xl sm:text-5xl md:text-7xl tracking-tight text-sky-700">00</span></div>
+            <div class="flip-hinge"></div>
+          </div>
+          <div class="mt-1.5 sm:mt-2.5 text-[11px] sm:text-sm font-bold text-sky-700 whitespace-nowrap">秒 SECS</div>
+        </div>
+      </div>
+
+      <!-- 16:00 結束提示 (預設隱藏) -->
+      <div id="pollClosedBanner" class="hidden mb-6 p-5 rounded-2xl bg-sky-50 border-2 border-sky-300 text-slate-900">
+        <h3 class="text-xl sm:text-2xl font-black text-sky-900 mb-1">16:00 投票時間已截止</h3>
+        <p class="text-sm text-slate-600 font-medium">各投開票所已停止投票並開始進行開票作業，感謝您的公民參與。</p>
+      </div>
+
+      <!-- 投票必備物品與注意事項 (完全中立實用資訊) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-3xl mx-auto">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-start space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0" /></svg>
+          </div>
+          <div>
+            <div class="text-sm font-black text-slate-900">國民身分證</div>
+            <div class="text-xs text-slate-500 mt-0.5">投票必備證件，請務必攜帶正本。</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-start space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-700 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+          </div>
+          <div>
+            <div class="text-sm font-black text-slate-900">個人印章</div>
+            <div class="text-xs text-slate-500 mt-0.5">領票用，未帶亦可用簽名或指印代替。</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-start space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          </div>
+          <div>
+            <div class="text-sm font-black text-slate-900">投票通知單</div>
+            <div class="text-xs text-slate-500 mt-0.5">建議攜帶以確認投票所位置並加速領票。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 選罷法合規提醒 -->
+      <div class="mt-5 rounded-xl bg-amber-50/80 border border-amber-200 px-4 py-3 text-xs text-amber-900 font-medium leading-relaxed max-w-3xl mx-auto">
+        溫馨提醒：依《公職人員選舉罷免法》第 56 條規定，投票日 00:00 至 16:00 期間，政黨及任何人皆不得於網路、通訊軟體或實體場所從事競選、助選及拉票活動；進入投票所請勿攜帶手機及攝影器材。
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- 底部中立說明 -->
+  <footer class="w-full py-5 text-center text-xs text-slate-400 px-4 max-w-4xl mx-auto">
+    2026/11/28 投票日時間倒數與注意事項提醒頁面 · 投票時間 08:00 – 16:00
+  </footer>
+
+  <script>
+    const TARGET_TIME = new Date('2026-11-28T16:00:00').getTime();
+    const flipCardState = {};
+
+    function updateFlipCard(cardId, nextVal) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const topEl = card.querySelector('.flip-top .flip-val');
+      const bottomEl = card.querySelector('.flip-bottom .flip-val');
+      const flapTopEl = card.querySelector('.flip-flap-top .flip-val');
+      const flapBottomEl = card.querySelector('.flip-flap-bottom .flip-val');
+
+      const prevVal = flipCardState[cardId];
+      if (prevVal === undefined) {
+        flipCardState[cardId] = nextVal;
+        topEl.textContent = nextVal;
+        bottomEl.textContent = nextVal;
+        flapTopEl.textContent = nextVal;
+        flapBottomEl.textContent = nextVal;
+        return;
+      }
+
+      if (prevVal === nextVal) return;
+
+      flipCardState[cardId] = nextVal;
+      if (card._flipTimeout) clearTimeout(card._flipTimeout);
+
+      card.classList.remove('is-flipping');
+      topEl.textContent = nextVal;
+      flapTopEl.textContent = prevVal;
+      bottomEl.textContent = prevVal;
+      flapBottomEl.textContent = nextVal;
+
+      void card.offsetWidth;
+      card.classList.add('is-flipping');
+
+      card._flipTimeout = setTimeout(() => {
+        bottomEl.textContent = nextVal;
+        card.classList.remove('is-flipping');
+      }, 490);
+    }
+
+    function updateTick() {
+      const diff = TARGET_TIME - Date.now();
+      if (diff <= 0) {
+        updateFlipCard('flipDays', '00');
+        updateFlipCard('flipHours', '00');
+        updateFlipCard('flipMins', '00');
+        updateFlipCard('flipSecs', '00');
+        document.getElementById('statusBadgeText').textContent = '16:00 投票時間已截止';
+        document.getElementById('pollClosedBanner').classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      updateFlipCard('flipDays', String(days).padStart(2, '0'));
+      updateFlipCard('flipHours', String(hours).padStart(2, '0'));
+      updateFlipCard('flipMins', String(mins).padStart(2, '0'));
+      updateFlipCard('flipSecs', String(secs).padStart(2, '0'));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTick();
+      setInterval(updateTick, 250);
+    });
+  </script>
+</body>
+</html>

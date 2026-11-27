@@ -346,7 +346,15 @@
   <!-- 主畫面容器 -->
   <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-4 sm:py-8 z-10 w-full max-w-5xl mx-auto text-center">
 
-    <!-- 倒數主要看板 (支援社群圖卡導出 - Light Mode 明亮晶瑩卡片) -->
+    <!-- 投票提醒橫幅 (純向量 Icon，直接顯示加大內文) -->
+    <div class="w-full mb-4 sm:mb-5 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-amber-50 border-2 border-brand-orange/45 px-4 sm:px-6 py-3.5 sm:py-4 shadow-lg shadow-brand-orange/10 flex items-center justify-center gap-2.5 sm:gap-3">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+      <span class="text-lg sm:text-2xl font-black text-slate-900 tracking-wide font-sans">
+        打電話給朋友，明天幾點出門投票。<span class="text-brand-orange">出來投，一定贏！</span>
+      </span>
+    </div>
+
+    <!-- 倒數主要看板 (Light Mode 明亮晶瑩卡片) -->
     <div id="exportableCard" class="w-full rounded-3xl p-5 sm:p-8 md:p-9 relative overflow-hidden civic-card glow-orange transition-all duration-300">
       
       <!-- 頂部標語與品牌 Pill Badge (緊湊頂部 Padding) -->
@@ -474,15 +482,6 @@
         </div>
       </div>
 
-      <!-- 倒數結束慶祝區塊 (純 Icon，無 Emoji) -->
-      <div id="finishedBanner" class="hidden relative z-10 mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-orange-100 via-amber-100 to-cyan-100 border-2 border-brand-orange animate-bounce">
-        <div class="flex items-center justify-center space-x-2 text-brand-orange mb-2">
-          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-          <h3 class="text-3xl sm:text-5xl font-black font-display text-slate-900">2026/11/28 16:00 已到達！</h3>
-        </div>
-        <p id="finishedCustomMsg" class="text-lg sm:text-2xl text-slate-800 font-bold">解封時間正式到來！迎接全新台北！</p>
-      </div>
-
     </div>
 
     <!-- 主要功能行動按鈕 (社群分享、加到行事曆 - Light Mode 現代無襯線) -->
@@ -540,6 +539,62 @@
       </p>
     </div>
   </footer>
+
+  <!-- ======================== 彈出對話框 0: 倒數結束不可關閉慶祝 Modal (Light Mode 晶瑩白) ======================== -->
+  <div id="celebrationModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4 z-40 hidden opacity-0 transition-opacity duration-500">
+    <div id="celebrationModalContent" class="civic-card bg-white border-2 border-brand-orange/45 rounded-3xl p-6 sm:p-10 max-w-lg w-full shadow-2xl relative text-center transform scale-95 transition-transform duration-500 overflow-hidden">
+
+      <!-- 頂部洋流橘裝飾光條 -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-cyan via-amber-400 to-brand-orange"></div>
+
+      <!-- 品牌洋流波浪 Icon -->
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-brand-orange to-amber-400 p-3 flex items-center justify-center shadow-lg shadow-brand-orange/30">
+        <svg class="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 14c3.5-3.5 7.5-3.5 11 0s6.5 3.5 9 0" />
+          <path d="M2 9c3.5-3.5 7.5-3.5 11 0s6.5 3.5 9 0" />
+        </svg>
+      </div>
+
+      <!-- 英文時刻標章 -->
+      <div class="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange font-black text-xs tracking-widest uppercase mb-3 font-display">
+        <svg class="w-3.5 h-3.5 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+        <span>TIME'S UP · 2026.11.28 16:00</span>
+      </div>
+
+      <!-- 主標題 -->
+      <h2 class="text-3xl sm:text-5xl font-black text-slate-900 font-display tracking-tight leading-tight mb-2 text-glow-orange">
+        台北順起來！
+      </h2>
+
+      <!-- 動態結束訊息 -->
+      <p id="celebrationCustomMsg" class="text-lg sm:text-xl text-brand-orange font-black tracking-wide mb-4 font-sans">
+        2026/11/28 16:00 到達！台北順起來！
+      </p>
+
+      <!-- 標語卡片 -->
+      <div class="rounded-2xl bg-gradient-to-r from-orange-50/90 via-white to-cyan-50/70 border border-brand-orange/25 p-4 mb-6">
+        <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+          洋流慧聚 杰伴童行 · 匯聚洋流力量，迎接全新台北！
+        </p>
+      </div>
+
+      <!-- 行動按鈕區 (無關閉鈕，定格慶祝) -->
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <button onclick="openShareModal()" class="w-full sm:flex-1 py-3.5 px-5 rounded-2xl bg-brand-orange hover:bg-brand-orange-light text-white font-black text-sm sm:text-base shadow-lg shadow-brand-orange/30 flex items-center justify-center space-x-2 transition transform active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg>
+          <span>分享榮耀時刻</span>
+        </button>
+        <button onclick="triggerConfetti()" class="w-full sm:w-auto py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center space-x-1.5 transition transform active:scale-95">
+          <svg class="w-4 h-4 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          <span>再放一次彩帶</span>
+        </button>
+      </div>
+
+      <p class="mt-5 text-[11px] text-slate-400 font-medium">
+        視覺設計風格與標語參考引用自 <a href="https://puma.taipei/" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-bold">puma.taipei</a>
+      </p>
+    </div>
+  </div>
 
   <!-- ======================== 彈出對話框 1: 社群分享選單 (Light Mode 晶瑩白) ======================== -->
   <div id="shareModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
@@ -748,7 +803,7 @@
         hour12: false
       });
       document.getElementById('targetDateDisplay').textContent = `目標時間：${formattedDate}`;
-      document.getElementById('finishedCustomMsg').textContent = currentConfig.finishMsg || '2026/11/28 16:00 到達！台北順起來！';
+      document.getElementById('celebrationCustomMsg').textContent = currentConfig.finishMsg || '2026/11/28 16:00 到達！台北順起來！';
 
       updateShareLinks();
     }
@@ -822,10 +877,9 @@
           updateFlipCard('flipSecs', '00');
           document.getElementById('remainingTotalHours').textContent = '已抵達目標時間';
 
-          document.getElementById('finishedBanner').classList.remove('hidden');
-
           if (!hasTriggeredCelebration) {
             hasTriggeredCelebration = true;
+            openCelebrationModal();
             triggerConfetti();
           }
           return;
@@ -1034,6 +1088,18 @@
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-4');
       }, 2800);
+    }
+
+    function openCelebrationModal() {
+      const modal = document.getElementById('celebrationModal');
+      const content = document.getElementById('celebrationModalContent');
+      if (!modal || !content) return;
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }, 15);
     }
 
     // 彈窗

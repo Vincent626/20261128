@@ -1,0 +1,6 @@
+.env
+.env.*
+preview-finished.html
+PID.txt
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+[[edge_functions]]
+  path = "/"
+  function = "election-guard"
+
+[[edge_functions]]
+  path = "/index.html"
+  function = "election-guard"
+
+[[edge_functions]]
+  path = "/og-cover.png"
+  function = "election-guard"
